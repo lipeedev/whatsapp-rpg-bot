@@ -13,3 +13,4 @@ cache
 prisma/migrations
 prisma/dev.db
 contacts.json
+*-error*

@@ -20,6 +20,13 @@ export default class StatsCommand extends Command {
       where: { id: messageObj.key.participant }
     })
 
+    await client.sendMessage(messageObj.key.remoteJid, {
+      react: {
+        key: messageObj.key,
+        text: '✅'
+      }
+    })
+
     const img = await loadImage('./assets/stats.png')
     const skin = await loadImage(`./assets/${playerInfo.class}/${playerInfo.gender}/${playerInfo.skin.toLowerCase()}.png`)
 

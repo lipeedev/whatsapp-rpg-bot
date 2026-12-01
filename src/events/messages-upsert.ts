@@ -21,11 +21,14 @@ export default {
     if (messageObj.key?.fromMe && messageObj.key.participant !== botConfig.developer.id) return
     if (!messageObj.key?.remoteJid?.endsWith('@g.us')) return;
     if (!messageObj.key.participant) return;
+    if (!messageObj.message) return;
 
-    if (!messageObj.message?.conversation) return;
-    if (!messageObj.message.conversation.startsWith(botConfig.prefix)) return;
+    const messageText = messageObj.message.conversation ?? messageObj.message.extendedTextMessage?.text
 
-    const args = messageObj.message.conversation.slice(botConfig.prefix.length).trim().split(/ +/g);
+    if (!messageText) return;
+    if (!messageText.startsWith(botConfig.prefix)) return;
+
+    const args = messageText.slice(botConfig.prefix.length).trim().split(/ +/g);
     const commandName = args.shift()?.toLowerCase()!;
     const command = commands.get(commandName) ?? [...commands.values()].find(cmd => cmd.aliases?.includes(commandName));
 
